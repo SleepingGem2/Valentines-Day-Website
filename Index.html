@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic page setup -->
+    <meta charset="UTF-8">
+    <title>Be My Valentine ❤️</title>
+
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="styling.css">
+</head>
+<body>
+
+    <!-- Main content container -->
+    <div class="container">
+
+        <!-- Main heading -->
+        <h1>Happy Valentine’s Day ❤️</h1>
+
+        <!-- Valentine message text -->
+        <p>
+            From the moment I met you, my world changed for the better.
+            You make every day brighter, and I can’t imagine life without you.
+        </p>
+
+        <!-- Image (replace with your own image) -->
+        <img src="image.jpg" alt="Us together">
+
+        <!-- Button to open popup -->
+        <button class="open-popup" onclick="openPopup()">Click Me 💌</button>
+    </div>
+
+    <!-- Popup overlay -->
+    <div class="popup-overlay" id="popup">
+
+        <!-- Popup box -->
+        <div class="popup-box" id="popupBox">
+
+            <!-- Popup question -->
+            <h2>Will you be my Valentine? 💖</h2>
+
+            <!-- Yes button -->
+            <button class="yes-btn" onclick="yesAnswer()">Yes 💕</button>
+
+            <!-- No button (moves but stays inside popup) -->
+            <button class="no-btn" id="noBtn">No 😢</button>
+
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Open popup
+        function openPopup() {
+            document.getElementById("popup").style.display = "flex";
+        }
+
+        // Yes button action
+        function yesAnswer() {
+            alert("Yay! I love you ❤️");
+        }
+
+        // Button references
+        const noBtn = document.getElementById("noBtn");
+        const popupBox = document.getElementById("popupBox");
+
+        // Function to move the No button safely inside popup
+        function moveNoButton() {
+
+            // Get popup and button sizes
+            const popupRect = popupBox.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calculate max allowed positions
+            const maxX = popupRect.width - btnRect.width - 10;
+            const maxY = popupRect.height - btnRect.height - 10;
+
+            // Generate random positions
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            // Apply new position
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
+        }
+
+        // Move on hover
+        noBtn.addEventListener("mouseenter", moveNoButton);
+
+        // ALSO move on click attempt (prevents any chance of clicking)
+        noBtn.addEventListener("mousedown", moveNoButton);
+    </script>
+
+</body>
+</html>
